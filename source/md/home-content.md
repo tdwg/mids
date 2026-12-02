@@ -36,7 +36,7 @@ This document is intended primarily for those who are responsible for digitizing
 
 ## How to use MIDS for digitization planning
 
-The MIDS standard sits at the heart of all aspects of the digitization process and can be used to build a digitization strategy and programme. A digitization strategy includes typically sections covering the vision, the reasons for digitizing, the intended users of the digitized specimens, the scope and prioritization, the strategic objectives, and metrics of success and impact (https://dissco.github.io/DigitisationPlanning/DigPlanning.html). MIDS is crucial for achieving success metrics. The mapping of data within MIDS is a key part of building the data structure within a digitization programme, including mapping to Darwin Core or ABCDEFG and publication on international aggregator portals such as GBIF, GeoCASE, MinDat, etc.
+The MIDS standard sits at the heart of all aspects of the digitization process and can be used to build a digitization strategy and programme. A digitization strategy includes typically sections covering the vision, the reasons for digitizing, the intended users of the digitized specimens, the scope and prioritization, the strategic objectives, and metrics of success and impact [https://dissco.github.io/DigitisationPlanning/DigPlanning.html](https://dissco.github.io/DigitisationPlanning/DigPlanning.html). MIDS is crucial for achieving success metrics. The mapping of data within MIDS is a key part of building the data structure within a digitization programme, including mapping to Darwin Core or ABCD(-EFG) and publication on international aggregator portals such as GBIF, GeoCASE, MinDat, etc.
 
 The recommendations included in the MIDS elements will help decision-making about the relevant standards to use, including identifiers. This data structure will also aid in managing data within an institutional collections management system (CMS) and with ancillary processes, such as citizen science portals.
 
@@ -57,5 +57,10 @@ It is important to keep in mind that MIDS defines the “Minimum” information 
 The MIDS score can be calculated for an individual specimen by assessing the information required for each MIDS level and the information present in the digitised specimen. The data can be mapped to [Darwin Core terms](https://www.tdwg.org/standards/dwc/) or the [Access to Biological Collection Data (ABCD) Schema](https://www.tdwg.org/standards/abcd/) and then to the [MIDS information elements](https://tdwg.github.io/mids/information-elements/index.html) using the [mapping examples](https://tdwg.github.io/mids/mappings/index.html) provided.
 
 To make the calculations easier, [tools](https://tdwg.github.io/mids/resources/index.html) are being developed to enable the MIDS score to be calculated for each specimen within large datasets. These tools work on existing datasets in the [Global Biodiversity Information Facility (GBIF)](https://www.gbif.org/) or the [Distributed System of Scientific Collections](https://www.dissco.eu/) or users can create their own datasets in Darwin Core Archive format ([Guidance](https://ipt.gbif.org/manual/en/ipt/latest/dwca-guide)) or in [ABCD format](https://www.tdwg.org/standards/abcd/). These tools make calculating the MIDS score for large collections possible, as well as providing the results in a format to enable users to understand the data which are impacting the MIDS score.
+
+## References
+
+De Smedt, K.; Koureas, D.; Wittenburg, P. (2020). FAIR Digital Objects for Science: From Data Pieces to Actionable Knowledge Units. Publications, 8, 21. [https://doi.org/10.3390/publications8020021](https://doi.org/10.3390/publications8020021)
+Wilkinson, M., Dumontier, M., Aalbersberg, I. et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. Sci Data 3, 160018. [https://doi.org/10.1038/sdata.2016.18](https://doi.org/10.1038/sdata.2016.18)
 
 
