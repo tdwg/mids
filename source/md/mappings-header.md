@@ -1,11 +1,11 @@
 # SSSOM mapping of MIDS elements
 We use the [SSSOM standard](https://w3id.org/sssom/spec) to effectively map the information elements to terms as used in common domain data standards, such as Darwin Core or ABCD, but this implementation could also support other data models such as those used by a local collection management system. These mappings should make the MIDS calculation process machine actionable and reproducible.
 
-In this readme, we will explain how exactly we are using the SSSOM standard and what this means for both the creation and interpretation of the mapping. The mappings are intended to connect MIDS elements to their corresponding terms in different data standards, in a simple manner. More complex models might not be compatible with SSSOM and require intricate RDF mappings to work. This is currently outside the scope of the MIDS standard. The mappings SHOULD be agnostic to the serialization of the standard as applied to a data source for which MIDS levels are to be calculated. Hence, mappings can be made for example between MIDS elements and ABCD, but not MIDS and a Biocase Archive. Mappings should be made between MIDS elements and a Darwin Core Archive, because the Archive also applies structure to the Darwin Core bag of terms through Core and Extension classes.
+In this readme, we will explain how exactly we are using the SSSOM standard and what this means for both the creation and interpretation of the mapping. The mappings are intended to connect MIDS elements to their corresponding terms in different data standards, in a simple manner. More complex models might not be compatible with SSSOM and require intricate RDF mappings to work. This is currently outside the scope of the MIDS standard. The mappings SHOULD be agnostic to the serialization of the standard as applied to a data source for which MIDS levels are to be calculated. Hence, mappings can be made for example between MIDS elements and ABCD, but not MIDS and a BioCASe Archive. Mappings should be made between MIDS elements and a Darwin Core Archive, because the Archive also applies structure to the Darwin Core bag of terms through Core and Extension classes.
 
 ## Mapping availability
 
-Currently, we host the latest drafts of mappings created by the MIDS task group on the [TDWG MIDS repository](https://github.com/tdwg/mids), under the `mappings` [directory](https://github.com/tdwg/mids/tree/main/source/mappings).
+Currently, we host the latest versions of example mappings created by the MIDS task group on the [TDWG MIDS repository](https://github.com/tdwg/mids), under the `source/mappings` [directory](https://github.com/tdwg/mids/tree/main/source/mappings). The examples for Darwin Core Archives and ABCD 2.06 BioCASe archives are also listed in the [tables below](https://mids.tdwg.org/mappings/index.html#2-mappings-tables).
 
 Mapping files are separated by standard (e.g. dwc-a for the Darwin Core Archive) and by discipline (e.g. biology). This info can also be found in the MappingSet metadata under `object_type` and `subject_type` respectively. The MIDS task group has established slightly differing schemas for each discipline, as not all information elements are equally important (and hence required for a "minimal digitization status") within each discipline. These schemas define which elements are important for each discipline and at which level they become required. As Mapping Sets are defined per discipline and are based on different schemas, calculation of MIDS scores for specimen datasets covering multiple disciplines is not trivial and will require parallel calculation processes using different mapping sets, as well as a class variable unambiguously identifying for each specimen under which discipline it belongs.
 
@@ -36,7 +36,7 @@ A MappingSet SHOULD further include:
 * `object_type`: The standard to map to. Recommended practice is to use the namespace from the curie_map. Alternatively a URI or other persistent ID.
 * `subject_type`: Discipline the mappings apply to. A formal definition of the different disciplines is included in the MIDS specification.
 
-A MappingSet can optionally also include:
+The following terms are OPTIONAL in a MappingSet:
 
 * `mapping_set_title`: A human-readable title for the MappingSet.
 * `mapping_set_description`: A human-readable description for the MappingSet. This can include a list of latest changes, but it is recommended to principally store these at the Mappings level in `sssom:comment`.
@@ -45,7 +45,7 @@ A MappingSet can optionally also include:
 ### Composition of the Mappings
 The Mappings MUST be a valid tab-separated values (tsv) text file. String quotation using single `"` pairs is allowed. `"` characters as part of a field require the whole field to be quoted, and need to be individually escaped with a second `"`. This follows the [recommendation](https://mapping-commons.github.io/sssom/spec-formats-tsv/#quoting) made in the SSSOM specification.
 
-The mappings MUST include most of the following properties as columns, in the order specified. OPTIONAL columns may be omitted. Column names MUST include the proper namespace, even if it is mostly `sssom:`. `_label` terms from the sssom specification are all optional, but if used should be added in the same order as they occur in the [list of Mapping terms](https://mapping-commons.github.io/sssom/Mapping/).
+The Mappings MUST include most of the following properties as columns, in the order specified. OPTIONAL columns may be omitted. Column names MUST include the proper namespace, even if it is mostly `sssom:`. `_label` terms from the sssom specification are all optional, but if used should be added in the same order as they occur in the [list of Mapping terms](https://mapping-commons.github.io/sssom/Mapping/).
 
 * `sssom:subject_id`: MUST. The MIDS element being mapped to.
 * `sssom:subject_category`: MUST. The MIDS level of the MIDS element, specified as `mids:MIDS0` and so on.
@@ -63,7 +63,7 @@ The mappings MUST include most of the following properties as columns, in the or
 * `sssom:mapping_date`: MUST. ISO date of when the mapping was asserted by the author.
 * `sssom:object_match_field`: OPTIONAL. A `|`-delimited list of object_ids which combine to form an `owl:intersectionOf` mapping.
 * `sssom:comment`: OPTIONAL. Clarifications.
-* `semapv:RegexRemoval`: OPTIONAL. As an example of how `object_preprocessing` at the MappingSet level can be used. This field should be populated with a `|`-delimited list of values that are not sufficient to fullfill the condition of a MIDS level. Recommendation is to always start with a leading `|`, to emphasize that empty strings (in addition to default `null` values) are not sufficient to fulfill a MIDS condition. Values of `unknown:undigitized` are also not considered sufficient to fulfill a MIDS condition, following the vocabulary suggested in [Groom et aL. (2019)](https://doi.org/10.1093/database/baz129).
+* `semapv:RegexRemoval`: OPTIONAL. As an example of how `object_preprocessing` at the MappingSet level can be used. This field should be populated with a `|`-delimited list of values that are not sufficient to fullfill the condition of a MIDS level. Recommendation is to always start with a leading `|`, to emphasize that empty strings (in addition to default `null` values) are not sufficient to fulfill a MIDS condition. Values of `unknown:undigitized` are also not considered sufficient to fulfill a MIDS condition, following the vocabulary suggested in [Groom et al. (2019)](https://doi.org/10.1093/database/baz129).
 
 ## Interpretation of the Mappings
 The ultimate outcome of a MIDS calculation is a level score for each processed specimen. A level is reached if all MIDS elements that are defined at that level or below it, have non-`null` values for any of the provided mappings. This includes a single `narrowMatch` or `exactMatch`, or a complete combination of `intersectionOf`, for each Element.
