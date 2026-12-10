@@ -1,19 +1,19 @@
 informationElement_localName	example
-PhysicalSpecimenID	http://herbarium.bgbm.org/object/B100277113
-PhysicalSpecimenID	O-F-2201154
-PhysicalSpecimenID	30eff5c2-97b4-4eeb-bb46-8c12a1cf0f37
-Organization	Jardim Botânico do Rio de Janeiro
-Organization	BZ
-Organization	http://www.wikidata.org/entity/Q604444
-Name	Colias croceus (Geoffroy, 1785)
-Name	Ophthalmosaurus
-Name	Australian Baobab
-Name	Scottish rock
-Name	Fungus gnats
-Name	Diptera
-SpecimenType	PreservedSpecimen
-SpecimenType	FossilSpecimen
-ObjectType	Microscope slide
+PhysicalSpecimenID  http://herbarium.bgbm.org/object/B100277113
+PhysicalSpecimenID  O-F-2201154
+PhysicalSpecimenID  30eff5c2-97b4-4eeb-bb46-8c12a1cf0f37
+Organization  Jardim Botânico do Rio de Janeiro
+Organization  BZ
+Organization  http://www.wikidata.org/entity/Q604444
+Name  Colias croceus (Geoffroy, 1785)
+Name  Ophthalmosaurus
+Name  Australian Baobab
+Name  Scottish rock
+Name  Fungus gnats
+Name  Diptera
+SpecimenType  PreservedSpecimen
+SpecimenType  FossilSpecimen
+ObjectType  Microscope slide
 ObjectType	pinned insect
 ObjectType	herbarium sheet
 ObjectType	DNA extract
@@ -26,8 +26,8 @@ ObjectType	Sperm sample
 ObjectType	Blown eggshell
 ObjectType	Mounted
 ObjectType	Study skin
-License  CC0 1.0 Universal
-License  https://creativecommons.org/publicdomain/zero/1.0/
+License   CC0 1.0 Universal
+License   https://creativecommons.org/publicdomain/zero/1.0/
 License  CC BY
 License  CC BY-SA
 Modified	2021-01-20T10:54:18
