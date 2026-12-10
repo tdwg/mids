@@ -58,7 +58,8 @@ IdentifiedAsID	mindat:1:1:1375:4
 IdentifiedAsID	https://geoapis.io/api/v1/resource/mineral-names?uuid=ba673bdf-7228-11f0-a057-52f8e1bb0628
 IdentifiedAsID	urn:lsid:marinespecies.org:taxname:347049
 IdentifiedAsID	urn:lsid:zoobank.org:act:021CD126-41BA-45BF-AB74-B04B7ED01422
-GeographicalLocalityID	ETH (ISO 3166-1 alpha-3)
+GeographicalLocalityID	decimalLatitude:-41.0983423 + decimalLongitude:-121.1761111 + geodeticDatum:EPSG:4326 + coordinateUncertaintyInMeters:30 + coordinatePrecision:0.00001
+GeographicalLocalityID	POLYGON ((10 20, 11 20, 11 21, 10 21, 10 20)) + EPSG:4326
 GeographicalLocalityID	https://sws.geonames.org/7839420/
 IdentifiedByID	http://www.wikidata.org/entity/Q94522
 IdentifiedByID	https://orcid.org/0000-0001-7698-3945
