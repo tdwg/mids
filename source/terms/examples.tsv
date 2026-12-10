@@ -26,21 +26,21 @@ ObjectType	Sperm sample
 ObjectType	Blown eggshell
 ObjectType	Mounted
 ObjectType	Study skin
-License	CC0 1.0 Universal
-License	https://creativecommons.org/publicdomain/zero/1.0/
-License	CC BY
-License	CC BY-SA
+License  CC0 1.0 Universal
+License  https://creativecommons.org/publicdomain/zero/1.0/
+License  CC BY
+License  CC BY-SA
 Modified	2021-01-20T10:54:18
 Modified	2021-01-20
-QualitativeLocation	Dinant
-QualitativeLocation	Schiermonnikoog
-QualitativeLocation	Flinders Ranges, Arkaroola Wilderness Sanctuary, on rough track north of Arkaroola Village by Radium Creek, 120 meters past the turn-off for the Ridgetop Track, off rough graded track in dry sandy gravely creek bed.
+QualitativeLocation  Dinant
+QualitativeLocation  Schiermonnikoog
+QualitativeLocation  Flinders Ranges, Arkaroola Wilderness Sanctuary, on rough track north of Arkaroola Village by Radium Creek, 120 meters past the turn-off for the Ridgetop Track, off rough graded track in dry sandy gravely creek bed.
 QuantitativeLocation	-30.23713, 139.33683, WGS84
 QuantitativeLocation	https://www.geonames.org/7839420/flinders-ranges.html
 QuantitativeLocation	https://gadm.org/maps/AUS/southaustralia/flindersranges.html
-CollectingAgent	Carl Linnaeus
-DateCollected	2023-12-08
-DateCollected	2023-12
+CollectingAgent  Carl Linnaeus
+DateCollected  2023-12-08
+DateCollected  2023-12
 DateCollected  s.d.
 DateCollected  2023-12-08T10:35:00+01:00
 CollectingNumber	BPL-1001
